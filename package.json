@@ -1,0 +1,26 @@
+{
+  "name": "woo-quote-request",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A WooCommerce plugin that lets visitors request a quote for products sold without a public price.",
+  "license": "GPL-2.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dagalakisgeo/woo-quote-request.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dagalakisgeo/woo-quote-request/issues"
+  },
+  "homepage": "https://github.com/dagalakisgeo/woo-quote-request#readme",
+  "type": "commonjs",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "esbuild assets/ts/quote.ts --bundle --format=iife --target=es2020 --outfile=assets/js/quote.js",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
+
