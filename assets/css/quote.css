@@ -1,0 +1,55 @@
+/**
+ * Woo Quote Request: the status line under the button, and the quote form.
+ *
+ * The honeypot is hidden by an inline style in the form's HTML, not here,
+ * because this file loads in the footer.
+ */
+
+.dgwqr-quote-status {
+    margin: 0.5em 0 0;
+}
+
+/* Kept on the page when empty: a live region hidden with display: none may not be announced. */
+.dgwqr-quote-status:empty {
+    margin: 0;
+}
+
+.dgwqr-field-error {
+    display: block;
+    margin-top: 0.25em;
+    color: #b32d2e;
+}
+
+.dgwqr-field-error:empty,
+.dgwqr-notice:empty {
+    display: none;
+}
+
+.dgwqr-notice {
+    margin: 0 0 1.5em;
+    padding: 0.75em 1em;
+    border-left: 4px solid currentColor;
+}
+
+.dgwqr-notice--error {
+    border-left-color: #b32d2e;
+    background: #fcf0f1;
+}
+
+.dgwqr-notice--success {
+    border-left-color: #00a32a;
+    background: #edfaef;
+}
+
+.dgwqr-form [aria-invalid="true"] {
+    border-color: #b32d2e;
+}
+
+.dgwqr-form [aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.dgwqr-basket-table input[type="number"] {
+    width: 5em;
+}
