@@ -53,3 +53,14 @@
 .dgwqr-basket-table input[type="number"] {
     width: 5em;
 }
+
+.dgwqr-field label {
+    display: block;
+}
+
+.dgwqr-field input,
+.dgwqr-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 32em;
+}
