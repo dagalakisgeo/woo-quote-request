@@ -12,7 +12,6 @@
     "url": "https://github.com/dagalakisgeo/woo-quote-request/issues"
   },
   "homepage": "https://github.com/dagalakisgeo/woo-quote-request#readme",
-  "type": "commonjs",
   "scripts": {
     "typecheck": "tsc",
     "build": "esbuild assets/ts/quote.ts --bundle --format=iife --target=es2020 --outfile=assets/js/quote.js",
