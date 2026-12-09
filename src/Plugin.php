@@ -32,6 +32,8 @@ final class Plugin {
         if ( is_admin() ) {
             $quotes_page = new Admin\QuotesPage( $repository );
             add_action( 'admin_menu', array( $quotes_page, 'register_menu' ) );
+            add_action( 'admin_post_' . Admin\QuotesPage::ACTION, array( $quotes_page, 'handle_status_update' ) );
+            add_filter( 'removable_query_args', array( $quotes_page, 'removable_query_args' ) );
         }
     }
 }

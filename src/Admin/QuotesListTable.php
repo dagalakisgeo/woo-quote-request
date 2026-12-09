@@ -72,7 +72,7 @@ final class QuotesListTable extends \WP_List_Table {
      */
     protected function get_views(): array {
         $current = $this->current_status();
-        $base    = remove_query_arg( array( 'status', 'paged' ) );
+        $base    = remove_query_arg( array( 'status', 'paged', 'dgwqr_result' ) );
 
         $views = array(
             'all' => $this->view_link( $base, __( 'All', 'woo-quote-request' ), $this->repository->count( null ), null === $current ),
@@ -177,13 +177,44 @@ final class QuotesListTable extends \WP_List_Table {
     }
 
     /**
-     * Prints the status's translated name.
+     * Prints a form that changes the quote's status, with the current status selected.
+     *
+     * The form posts to admin-post.php, which runs QuotesPage::handle_status_update().
+     * The nonce's action holds the quote's id, so it is valid for this quote only.
      *
      * @param array $item The quote's row.
      * @return string The cell's HTML.
      */
     protected function column_status( array $item ): string {
-        return esc_html( QuoteStatus::tryFrom( $item['status'] )?->label() ?? $item['status'] );
+        $id      = (int) $item['id'];
+        $options = '';
+
+        foreach ( QuoteStatus::cases() as $status ) {
+            $options .= sprintf(
+                '<option value="%1$s"%2$s>%3$s</option>',
+                esc_attr( $status->value ),
+                selected( $status->value, $item['status'], false ),
+                esc_html( $status->label() )
+            );
+        }
+
+        return sprintf(
+            '<form method="post" action="%1$s">'
+                . '<input type="hidden" name="action" value="%2$s">'
+                . '<input type="hidden" name="quote_id" value="%3$d">'
+                . '%4$s'
+                . '<label class="screen-reader-text" for="dgwqr-status-%3$d">%5$s</label>'
+                . '<select name="status" id="dgwqr-status-%3$d">%6$s</select> '
+                . '<button type="submit" class="button">%7$s</button>'
+                . '</form>',
+            esc_url( admin_url( 'admin-post.php' ) ),
+            esc_attr( QuotesPage::ACTION ),
+            $id,
+            wp_nonce_field( QuotesPage::ACTION . '_' . $id, '_wpnonce', true, false ),
+            esc_html__( 'Status', 'woo-quote-request' ),
+            $options,
+            esc_html__( 'Change', 'woo-quote-request' )
+        );
     }
 
     /**
