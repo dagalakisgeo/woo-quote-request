@@ -88,3 +88,144 @@ msgstr "Σας ευχαριστούμε. Λάβαμε το αίτημα προσ
 
 msgid "We will reply to this email address."
 msgstr "Θα σας απαντήσουμε σε αυτή τη διεύθυνση email."
+
+#: src/Assets.php
+msgid "Added to your quote."
+msgstr "Προστέθηκε στην προσφορά σας."
+
+#. translators: %d: number of products in the quote.
+#, php-format
+msgid "Products in your quote: %d"
+msgstr "Προϊόντα στην προσφορά σας: %d"
+
+#. translators: %d: the most products a quote can hold.
+#, php-format
+msgid "Your quote can hold up to %d products."
+msgstr "Η προσφορά σας μπορεί να έχει έως %d προϊόντα."
+
+msgid "Your browser did not let the shop save your quote. Check its privacy settings."
+msgstr "Ο περιηγητής σας δεν επέτρεψε στο κατάστημα να αποθηκεύσει την προσφορά σας. Ελέγξτε τις ρυθμίσεις απορρήτου του."
+
+msgid "Your quote is empty. Add products from their pages."
+msgstr "Η προσφορά σας είναι άδεια. Προσθέστε προϊόντα από τις σελίδες τους."
+
+msgid "Product"
+msgstr "Προϊόν"
+
+msgid "Quantity"
+msgstr "Ποσότητα"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+#. translators: %s: product name.
+#, php-format
+msgid "Removed: %s"
+msgstr "Αφαιρέθηκε: %s"
+
+msgid "This field is required."
+msgstr "Το πεδίο είναι υποχρεωτικό."
+
+msgid "Please correct the fields marked below."
+msgstr "Διορθώστε τα πεδία που επισημαίνονται παρακάτω."
+
+msgid "Sending…"
+msgstr "Αποστολή…"
+
+#. translators: %d: quote ID.
+#, php-format
+msgid "Thank you. Your quote request #%d has been sent."
+msgstr "Ευχαριστούμε. Το αίτημα προσφοράς #%d στάλθηκε."
+
+#. translators: %s: the time the visitor may try again, such as 14:35.
+#, php-format
+msgid "Too many requests from your connection. Please try again after %s."
+msgstr "Πάρα πολλά αιτήματα από τη σύνδεσή σας. Δοκιμάστε ξανά μετά τις %s."
+
+msgid "Something went wrong. Please try again later."
+msgstr "Κάτι πήγε στραβά. Δοκιμάστε ξανά αργότερα."
+
+msgid "Could not reach the shop. Check your connection and try again."
+msgstr "Δεν ήταν δυνατή η σύνδεση με το κατάστημα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+
+#: src/QuoteForm.php
+msgid "Products in your quote"
+msgstr "Προϊόντα στην προσφορά σας"
+
+msgid "This form needs JavaScript."
+msgstr "Η φόρμα χρειάζεται JavaScript."
+
+msgid "Fields marked * are required."
+msgstr "Τα πεδία με * είναι υποχρεωτικά."
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Phone"
+msgstr "Τηλέφωνο"
+
+msgid "Message"
+msgstr "Μήνυμα"
+
+msgid "Leave this field empty"
+msgstr "Αφήστε αυτό το πεδίο κενό"
+
+msgid "Send quote request"
+msgstr "Αποστολή αιτήματος προσφοράς"
+
+#: src/QuoteStatus.php
+msgid "New"
+msgstr "Νέο"
+
+msgid "In progress"
+msgstr "Σε εξέλιξη"
+
+msgid "Quoted"
+msgstr "Στάλθηκε προσφορά"
+
+msgid "Closed"
+msgstr "Κλειστό"
+
+#: src/Admin/QuotesPage.php
+msgid "Quote requests"
+msgstr "Αιτήματα προσφοράς"
+
+msgid "You are not allowed to view quote requests."
+msgstr "Δεν έχετε δικαίωμα να βλέπετε τα αιτήματα προσφοράς."
+
+msgid "You are not allowed to change quote requests."
+msgstr "Δεν έχετε δικαίωμα να αλλάζετε τα αιτήματα προσφοράς."
+
+msgid "Quote status changed."
+msgstr "Η κατάσταση του αιτήματος άλλαξε."
+
+msgid "The quote status could not be changed."
+msgstr "Δεν ήταν δυνατή η αλλαγή της κατάστασης."
+
+#: src/Admin/QuotesListTable.php
+msgid "ID"
+msgstr "ID"
+
+msgid "Date"
+msgstr "Ημερομηνία"
+
+msgid "Customer"
+msgstr "Πελάτης"
+
+msgid "Products"
+msgstr "Προϊόντα"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "Change"
+msgstr "Αλλαγή"
+
+msgid "No quote requests yet."
+msgstr "Δεν υπάρχουν ακόμα αιτήματα προσφοράς."
