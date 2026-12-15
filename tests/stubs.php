@@ -29,6 +29,8 @@ define( 'HOUR_IN_SECONDS', 3600 );
 function dgwqr_test_reset(): void {
     $GLOBALS['dgwqr_test_transients'] = array();
     $GLOBALS['dgwqr_test_filters']    = array();
+    $GLOBALS['dgwqr_test_products']   = array();
+    unset( $GLOBALS['dgwqr_test_schema_error'] );
 }
 
 dgwqr_test_reset();
@@ -108,4 +110,124 @@ function apply_filters( string $hook_name, mixed $value, mixed ...$args ): mixed
     }
 
     return $value;
+}
+
+/**
+ * The error object that WordPress functions return. Only the parts the tests read.
+ */
+class WP_Error {
+
+    /**
+     * Keeps the error code, message and data.
+     *
+     * @param string $code    The error code.
+     * @param string $message The error message.
+     * @param mixed  $data    Extra data, such as the HTTP status.
+     */
+    public function __construct(
+        private string $code = '',
+        private string $message = '',
+        private mixed $data = '',
+    ) {}
+
+    /**
+     * Returns the error code.
+     */
+    public function get_error_code(): string {
+        return $this->code;
+    }
+
+    /**
+     * Returns the error message.
+     */
+    public function get_error_message(): string {
+        return $this->message;
+    }
+
+    /**
+     * Returns the extra data.
+     */
+    public function get_error_data(): mixed {
+        return $this->data;
+    }
+}
+
+/**
+ * Tells whether a value is a WP_Error.
+ *
+ * @param mixed $thing The value to check.
+ * @return bool True for a WP_Error.
+ */
+function is_wp_error( mixed $thing ): bool {
+    return $thing instanceof WP_Error;
+}
+
+/**
+ * An empty REST request. The validators only pass it on to rest_validate_request_arg().
+ */
+class WP_REST_Request {}
+
+/**
+ * Stands in for the schema check. Returns true, or the error a test puts in
+ * $GLOBALS['dgwqr_test_schema_error'].
+ *
+ * @param mixed           $value   The value to check.
+ * @param WP_REST_Request $request The request.
+ * @param string          $param   The parameter name.
+ * @return bool|WP_Error True, or the test's error.
+ */
+function rest_validate_request_arg( mixed $value, WP_REST_Request $request, string $param ): bool|WP_Error {
+    return $GLOBALS['dgwqr_test_schema_error'] ?? true;
+}
+
+/**
+ * Sanitizes the way WordPress does for the inputs the tests use: removes tags,
+ * turns tabs and line breaks into spaces, collapses spaces and trims.
+ *
+ * @param string $str The text to sanitize.
+ * @return string The sanitized text.
+ */
+function sanitize_text_field( string $str ): string {
+    return trim( preg_replace( '/[\r\n\t ]+/', ' ', strip_tags( $str ) ) );
+}
+
+/**
+ * A product with only the two fields that validate_items() reads.
+ */
+class WC_Product {
+
+    /**
+     * Keeps the product's status and price.
+     *
+     * @param string $status The post status, such as publish or draft.
+     * @param string $price  The price, or an empty string for no price.
+     */
+    public function __construct(
+        private string $status = 'publish',
+        private string $price = '',
+    ) {}
+
+    /**
+     * Returns the post status.
+     */
+    public function get_status(): string {
+        return $this->status;
+    }
+
+    /**
+     * Returns the price, or an empty string.
+     */
+    public function get_price(): string {
+        return $this->price;
+    }
+}
+
+/**
+ * Returns a product that a test put in $GLOBALS['dgwqr_test_products'], or false.
+ *
+ * @param int $product_id The product ID.
+ * @return WC_Product|false The product, or false when there is none.
+ */
+function wc_get_product( int $product_id ): WC_Product|false {
+    return $GLOBALS['dgwqr_test_products'][ $product_id ] ?? false;
 }
