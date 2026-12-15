@@ -16,7 +16,9 @@
         "wp-coding-standards/wpcs": "^3.4"
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "lint": "phpcs",
+        "fix": "phpcbf"
     },
     "config": {
         "allow-plugins": {
