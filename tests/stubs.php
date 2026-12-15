@@ -14,7 +14,7 @@
  * @return string The same text.
  */
 function __( string $text, string $domain = 'default' ): string {
-    return $text;
+	return $text;
 }
 
 /**
@@ -27,10 +27,10 @@ define( 'HOUR_IN_SECONDS', 3600 );
  * Call it from each test's setUp().
  */
 function dgwqr_test_reset(): void {
-    $GLOBALS['dgwqr_test_transients'] = array();
-    $GLOBALS['dgwqr_test_filters']    = array();
-    $GLOBALS['dgwqr_test_products']   = array();
-    unset( $GLOBALS['dgwqr_test_schema_error'] );
+	$GLOBALS['dgwqr_test_transients'] = array();
+	$GLOBALS['dgwqr_test_filters']    = array();
+	$GLOBALS['dgwqr_test_products']   = array();
+	unset( $GLOBALS['dgwqr_test_schema_error'] );
 }
 
 dgwqr_test_reset();
@@ -42,7 +42,7 @@ dgwqr_test_reset();
  * @return mixed The stored value, or false.
  */
 function get_transient( string $transient ): mixed {
-    return $GLOBALS['dgwqr_test_transients'][ $transient ]['value'] ?? false;
+	return $GLOBALS['dgwqr_test_transients'][ $transient ]['value'] ?? false;
 }
 
 /**
@@ -54,12 +54,12 @@ function get_transient( string $transient ): mixed {
  * @return bool Always true.
  */
 function set_transient( string $transient, mixed $value, int $expiration = 0 ): bool {
-    $GLOBALS['dgwqr_test_transients'][ $transient ] = array(
-        'value'      => $value,
-        'expiration' => $expiration,
-    );
+	$GLOBALS['dgwqr_test_transients'][ $transient ] = array(
+		'value'      => $value,
+		'expiration' => $expiration,
+	);
 
-    return true;
+	return true;
 }
 
 /**
@@ -70,7 +70,7 @@ function set_transient( string $transient, mixed $value, int $expiration = 0 ): 
  * @return string The hash.
  */
 function wp_hash( string $data, string $scheme = 'auth' ): string {
-    return hash_hmac( 'md5', $data, 'test-salt' );
+	return hash_hmac( 'md5', $data, 'test-salt' );
 }
 
 /**
@@ -80,7 +80,7 @@ function wp_hash( string $data, string $scheme = 'auth' ): string {
  * @return mixed The value without slashes.
  */
 function wp_unslash( mixed $value ): mixed {
-    return is_string( $value ) ? stripslashes( $value ) : $value;
+	return is_string( $value ) ? stripslashes( $value ) : $value;
 }
 
 /**
@@ -91,9 +91,9 @@ function wp_unslash( mixed $value ): mixed {
  * @return bool Always true.
  */
 function add_filter( string $hook_name, callable $callback ): bool {
-    $GLOBALS['dgwqr_test_filters'][ $hook_name ][] = $callback;
+	$GLOBALS['dgwqr_test_filters'][ $hook_name ][] = $callback;
 
-    return true;
+	return true;
 }
 
 /**
@@ -105,11 +105,11 @@ function add_filter( string $hook_name, callable $callback ): bool {
  * @return mixed The filtered value.
  */
 function apply_filters( string $hook_name, mixed $value, mixed ...$args ): mixed {
-    foreach ( $GLOBALS['dgwqr_test_filters'][ $hook_name ] ?? array() as $callback ) {
-        $value = $callback( $value, ...$args );
-    }
+	foreach ( $GLOBALS['dgwqr_test_filters'][ $hook_name ] ?? array() as $callback ) {
+		$value = $callback( $value, ...$args );
+	}
 
-    return $value;
+	return $value;
 }
 
 /**
@@ -117,39 +117,39 @@ function apply_filters( string $hook_name, mixed $value, mixed ...$args ): mixed
  */
 class WP_Error {
 
-    /**
-     * Keeps the error code, message and data.
-     *
-     * @param string $code    The error code.
-     * @param string $message The error message.
-     * @param mixed  $data    Extra data, such as the HTTP status.
-     */
-    public function __construct(
-        private string $code = '',
-        private string $message = '',
-        private mixed $data = '',
-    ) {}
+	/**
+	 * Keeps the error code, message and data.
+	 *
+	 * @param string $code    The error code.
+	 * @param string $message The error message.
+	 * @param mixed  $data    Extra data, such as the HTTP status.
+	 */
+	public function __construct(
+		private string $code = '',
+		private string $message = '',
+		private mixed $data = '',
+	) {}
 
-    /**
-     * Returns the error code.
-     */
-    public function get_error_code(): string {
-        return $this->code;
-    }
+	/**
+	 * Returns the error code.
+	 */
+	public function get_error_code(): string {
+		return $this->code;
+	}
 
-    /**
-     * Returns the error message.
-     */
-    public function get_error_message(): string {
-        return $this->message;
-    }
+	/**
+	 * Returns the error message.
+	 */
+	public function get_error_message(): string {
+		return $this->message;
+	}
 
-    /**
-     * Returns the extra data.
-     */
-    public function get_error_data(): mixed {
-        return $this->data;
-    }
+	/**
+	 * Returns the extra data.
+	 */
+	public function get_error_data(): mixed {
+		return $this->data;
+	}
 }
 
 /**
@@ -159,7 +159,7 @@ class WP_Error {
  * @return bool True for a WP_Error.
  */
 function is_wp_error( mixed $thing ): bool {
-    return $thing instanceof WP_Error;
+	return $thing instanceof WP_Error;
 }
 
 /**
@@ -177,7 +177,7 @@ class WP_REST_Request {}
  * @return bool|WP_Error True, or the test's error.
  */
 function rest_validate_request_arg( mixed $value, WP_REST_Request $request, string $param ): bool|WP_Error {
-    return $GLOBALS['dgwqr_test_schema_error'] ?? true;
+	return $GLOBALS['dgwqr_test_schema_error'] ?? true;
 }
 
 /**
@@ -188,7 +188,7 @@ function rest_validate_request_arg( mixed $value, WP_REST_Request $request, stri
  * @return string The sanitized text.
  */
 function sanitize_text_field( string $str ): string {
-    return trim( preg_replace( '/[\r\n\t ]+/', ' ', strip_tags( $str ) ) );
+	return trim( preg_replace( '/[\r\n\t ]+/', ' ', strip_tags( $str ) ) );
 }
 
 /**
@@ -196,30 +196,30 @@ function sanitize_text_field( string $str ): string {
  */
 class WC_Product {
 
-    /**
-     * Keeps the product's status and price.
-     *
-     * @param string $status The post status, such as publish or draft.
-     * @param string $price  The price, or an empty string for no price.
-     */
-    public function __construct(
-        private string $status = 'publish',
-        private string $price = '',
-    ) {}
+	/**
+	 * Keeps the product's status and price.
+	 *
+	 * @param string $status The post status, such as publish or draft.
+	 * @param string $price  The price, or an empty string for no price.
+	 */
+	public function __construct(
+		private string $status = 'publish',
+		private string $price = '',
+	) {}
 
-    /**
-     * Returns the post status.
-     */
-    public function get_status(): string {
-        return $this->status;
-    }
+	/**
+	 * Returns the post status.
+	 */
+	public function get_status(): string {
+		return $this->status;
+	}
 
-    /**
-     * Returns the price, or an empty string.
-     */
-    public function get_price(): string {
-        return $this->price;
-    }
+	/**
+	 * Returns the price, or an empty string.
+	 */
+	public function get_price(): string {
+		return $this->price;
+	}
 }
 
 /**
@@ -229,5 +229,5 @@ class WC_Product {
  * @return WC_Product|false The product, or false when there is none.
  */
 function wc_get_product( int $product_id ): WC_Product|false {
-    return $GLOBALS['dgwqr_test_products'][ $product_id ] ?? false;
+	return $GLOBALS['dgwqr_test_products'][ $product_id ] ?? false;
 }
