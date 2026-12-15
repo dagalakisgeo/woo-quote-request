@@ -20,6 +20,8 @@ final class QuotesListTable extends \WP_List_Table {
 
 	/**
 	 * Keeps the repository and gives WP_List_Table the table's names.
+	 *
+	 * @param QuoteRepository $repository Reads the quotes for each page.
 	 */
 	public function __construct( private readonly QuoteRepository $repository ) {
 		parent::__construct(

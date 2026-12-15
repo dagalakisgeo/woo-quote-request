@@ -35,6 +35,10 @@ final class QuotesController {
 
 	/**
 	 * Keeps the repository, the rate limiter and the mailer.
+	 *
+	 * @param QuoteRepository $quotes  Saves and reads the quotes.
+	 * @param RateLimiter     $limiter Counts new quotes per visitor address.
+	 * @param QuoteMailer     $mailer  Emails the shop and the customer.
 	 */
 	public function __construct(
 		private readonly QuoteRepository $quotes,
@@ -196,6 +200,11 @@ final class QuotesController {
 
 	/**
 	 * Checks the name against its schema, then that it is not blank once sanitized.
+	 *
+	 * @param mixed           $value   The name that was sent.
+	 * @param WP_REST_Request $request The request.
+	 * @param string          $param   The parameter name, "name".
+	 * @return bool|WP_Error True, or the error to send back.
 	 */
 	public function validate_name( mixed $value, WP_REST_Request $request, string $param ): bool|WP_Error {
 		$schema_check = rest_validate_request_arg( $value, $request, $param );
@@ -216,6 +225,11 @@ final class QuotesController {
 
 	/**
 	 * Checks the items against their schema, then that each product can be quoted.
+	 *
+	 * @param mixed           $value   The items that were sent: product_id and quantity pairs.
+	 * @param WP_REST_Request $request The request.
+	 * @param string          $param   The parameter name, "items".
+	 * @return bool|WP_Error True, or the error to send back.
 	 */
 	public function validate_items( mixed $value, WP_REST_Request $request, string $param ): bool|WP_Error {
 		$schema_check = rest_validate_request_arg( $value, $request, $param );
@@ -249,6 +263,11 @@ final class QuotesController {
 
 	/**
 	 * Checks the honeypot field, which only bots fill in.
+	 *
+	 * @param mixed           $value   The hidden website field. People leave it empty.
+	 * @param WP_REST_Request $request The request.
+	 * @param string          $param   The parameter name, "website".
+	 * @return bool|WP_Error True, or the error to send back.
 	 */
 	public function validate_honeypot( mixed $value, WP_REST_Request $request, string $param ): bool|WP_Error {
 		$schema_check = rest_validate_request_arg( $value, $request, $param );
@@ -270,6 +289,9 @@ final class QuotesController {
 	/**
 	 * Saves a valid quote, emails the shop and the customer, and answers 201 with its id,
 	 * or 429 when the address has reached the limit.
+	 *
+	 * @param WP_REST_Request $request The request, after its args were checked.
+	 * @return WP_REST_Response|WP_Error 201 with the id, 429 with Retry-After, or a 500 error.
 	 */
 	public function create_item( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$ip   = $this->limiter->client_ip();
@@ -328,6 +350,9 @@ final class QuotesController {
 
 	/**
 	 * Lists one page of quotes, newest first, with the totals in two headers.
+	 *
+	 * @param WP_REST_Request $request The request: page, per_page and an optional status.
+	 * @return WP_REST_Response The quotes, with X-WP-Total and X-WP-TotalPages.
 	 */
 	public function get_items( WP_REST_Request $request ): WP_REST_Response {
 		$status   = null === $request['status'] ? null : QuoteStatus::from( $request['status'] );
@@ -352,6 +377,9 @@ final class QuotesController {
 
 	/**
 	 * Changes one quote's status and answers with the whole quote.
+	 *
+	 * @param WP_REST_Request $request The request: the id from the path and the new status.
+	 * @return WP_REST_Response|WP_Error The updated quote, or a 404 or 500 error.
 	 */
 	public function update_item( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$id    = $request['id'];
@@ -384,6 +412,9 @@ final class QuotesController {
 
 	/**
 	 * Turns a table row into the quote the API returns.
+	 *
+	 * @param array $row A row from the quotes table.
+	 * @return array The quote as the API returns it.
 	 */
 	private function prepare_item( array $row ): array {
 		return array(
@@ -401,6 +432,9 @@ final class QuotesController {
 
 	/**
 	 * Turns a UTC date from the table into ISO 8601 with its offset.
+	 *
+	 * @param string $mysql_utc A date from the table, in UTC, such as 2026-12-15 10:30:00.
+	 * @return string The same moment in ISO 8601, such as 2026-12-15T10:30:00+00:00.
 	 */
 	private function to_iso8601( string $mysql_utc ): string {
 		return ( new DateTimeImmutable( $mysql_utc, new DateTimeZone( 'UTC' ) ) )->format( DATE_ATOM );

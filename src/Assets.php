@@ -19,6 +19,8 @@ final class Assets {
 
 	/**
 	 * Keeps the main plugin file, to build the URLs and paths of the assets.
+	 *
+	 * @param string $plugin_file The full path of woo-quote-request.php.
 	 */
 	public function __construct( private readonly string $plugin_file ) {}
 

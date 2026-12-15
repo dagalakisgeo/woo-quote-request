@@ -26,6 +26,8 @@ final class QuotesPage {
 
 	/**
 	 * Keeps the repository for the table.
+	 *
+	 * @param QuoteRepository $repository Reads and updates the quotes.
 	 */
 	public function __construct( private readonly QuoteRepository $repository ) {}
 

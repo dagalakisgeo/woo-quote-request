@@ -15,6 +15,11 @@ final class Plugin {
 	 */
 	public const CAPABILITY = 'manage_woocommerce';
 
+	/**
+	 * Keeps the main plugin file, for the classes that build asset URLs from it.
+	 *
+	 * @param string $plugin_file The full path of woo-quote-request.php.
+	 */
 	public function __construct( private readonly string $plugin_file ) {}
 
 	/**
