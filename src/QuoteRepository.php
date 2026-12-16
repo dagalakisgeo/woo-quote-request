@@ -59,6 +59,7 @@ final class QuoteRepository {
 			$args[] = $status->value;
 		}
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $where is '' or a fixed string with a %s placeholder.
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i {$where}", $args ) );
 	}
 
@@ -84,7 +85,8 @@ final class QuoteRepository {
 		$args[] = $limit;
 		$args[] = $offset;
 
-		$sql  = "SELECT * FROM %i {$where} ORDER BY created_at DESC, id DESC LIMIT %d OFFSET %d";
+		$sql = "SELECT * FROM %i {$where} ORDER BY created_at DESC, id DESC LIMIT %d OFFSET %d";
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $sql is built above from fixed strings; every value goes through a placeholder.
 		$rows = $wpdb->get_results( $wpdb->prepare( $sql, $args ), ARRAY_A );
 
 		return is_array( $rows ) ? $rows : array();

@@ -232,13 +232,13 @@ final class QuotesListTable extends \WP_List_Table {
 	 * @return QuoteStatus|null The status to list.
 	 */
 	private function current_status(): ?QuoteStatus {
-		if ( ! isset( $_GET['status'] ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A filter link: it only picks which quotes to list.
+		if ( ! isset( $_GET['status'] ) || ! is_string( $_GET['status'] ) ) {
 			return null;
 		}
 
-		$value = wp_unslash( $_GET['status'] );
-
-		return is_string( $value ) ? QuoteStatus::tryFrom( sanitize_key( $value ) ) : null;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Same value, read once more.
+		return QuoteStatus::tryFrom( sanitize_key( wp_unslash( $_GET['status'] ) ) );
 	}
 
 	/**

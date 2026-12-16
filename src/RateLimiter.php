@@ -30,10 +30,10 @@ final class RateLimiter {
 	 * @return string A valid IP address, or an empty string.
 	 */
 	public function client_ip(): string {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? wp_unslash( $_SERVER['REMOTE_ADDR'] ) : '';
+		$ip = '';
 
-		if ( false === filter_var( $ip, FILTER_VALIDATE_IP ) ) {
-			$ip = '';
+		if ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
+			$ip = (string) filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ), FILTER_VALIDATE_IP );
 		}
 
 		/**

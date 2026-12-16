@@ -66,6 +66,7 @@ final class QuoteMailer {
 		$sent = wp_mail( $to, $subject, implode( "\n", $lines ), array( 'Reply-To: ' . $quote['email'] ) );
 
 		if ( ! $sent ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- A failed email must leave a trace for the site owner.
 			error_log( sprintf( 'woo-quote-request: shop email for quote %d failed', $id ) );
 		}
 
@@ -101,6 +102,7 @@ final class QuoteMailer {
 		$sent = wp_mail( $quote['email'], $subject, implode( "\n", $lines ) );
 
 		if ( ! $sent ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- A failed email must leave a trace for the site owner.
 			error_log( sprintf( 'woo-quote-request: customer receipt for quote %d failed', $id ) );
 		}
 

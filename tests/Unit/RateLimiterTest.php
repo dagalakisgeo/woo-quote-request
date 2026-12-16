@@ -115,7 +115,7 @@ final class RateLimiterTest extends TestCase {
 
 	public function test_the_filter_can_supply_the_address(): void {
 		$_SERVER['REMOTE_ADDR'] = '10.0.0.2';
-		add_filter( 'dgwqr_client_ip', fn( string $ip ): string => '198.51.100.4' );
+		add_filter( 'dgwqr_client_ip', fn(): string => '198.51.100.4' );
 
 		$this->assertSame( '198.51.100.4', $this->limiter->client_ip() );
 	}

@@ -93,7 +93,11 @@ final class QuotesPage {
 			$result = 'updated';
 		}
 
-		$back = wp_get_referer() ?: admin_url( 'admin.php?page=' . self::SLUG );
+		$back = wp_get_referer();
+
+		if ( false === $back ) {
+			$back = admin_url( 'admin.php?page=' . self::SLUG );
+		}
 
 		wp_safe_redirect( add_query_arg( 'dgwqr_result', $result, $back ) );
 		exit;
@@ -118,10 +122,12 @@ final class QuotesPage {
 	 * Prints the notice that follows a status change, read from the URL's dgwqr_result value.
 	 */
 	private function render_result_notice(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which notice to show; changes nothing.
 		if ( ! isset( $_GET['dgwqr_result'] ) ) {
 			return;
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Same value, read once more.
 		$result = sanitize_key( wp_unslash( $_GET['dgwqr_result'] ) );
 
 		if ( 'updated' === $result ) {
