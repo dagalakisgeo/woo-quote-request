@@ -1,6 +1,6 @@
 {
   "name": "woo-quote-request",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "A WooCommerce plugin that lets visitors request a quote for products sold without a public price.",
   "license": "GPL-2.0-or-later",
