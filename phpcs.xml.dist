@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<ruleset name="Woo Quote Request">
+    <description>WordPress Coding Standards for the Woo Quote Request plugin.</description>
+
+    <!-- What to check: every PHP file except Composer's and npm's folders. -->
+    <file>.</file>
+    <exclude-pattern>/vendor/*</exclude-pattern>
+    <exclude-pattern>/node_modules/*</exclude-pattern>
+    <arg name="extensions" value="php"/>
+
+    <!-- Short paths, colours, progress dots and the sniff name with each message. -->
+    <arg name="basepath" value="."/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <!-- The oldest WordPress the plugin supports, from its header. -->
+    <config name="minimum_wp_version" value="6.5"/>
+
+    <rule ref="WordPress">
+        <!-- Namespaces already say which package a file belongs to. -->
+        <exclude name="Squiz.Commenting.FileComment.MissingPackageTag"/>
+    </rule>
+
+    <!-- Every translatable string must use the plugin's text domain. -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="woo-quote-request"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Global names must start with dgwqr or live in the plugin's namespace. -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="dgwqr"/>
+                <element value="Dagalakisgeo\WooQuoteRequest"/>
+            </property>
+        </properties>
+        <!-- The stubs must use WordPress's own names. -->
+        <exclude-pattern>/tests/stubs.php</exclude-pattern>
+    </rule>
+
+    <!-- PSR-4: Composer finds a class by its file name, so it must match the class name. -->
+    <rule ref="WordPress.Files.FileName">
+        <exclude-pattern>/src/*</exclude-pattern>
+        <exclude-pattern>/tests/*</exclude-pattern>
+    </rule>
+
+    <!-- The plugin owns its table: no WordPress API reads it, and admin lists need fresh rows. -->
+    <rule ref="WordPress.DB.DirectDatabaseQuery">
+        <exclude-pattern>/src/QuoteRepository.php</exclude-pattern>
+        <exclude-pattern>/uninstall.php</exclude-pattern>
+    </rule>
+
+    <!-- The stubs copy WordPress's classes and signatures, unused parameters included. -->
+    <rule ref="Generic.Files.OneObjectStructurePerFile">
+        <exclude-pattern>/tests/stubs.php</exclude-pattern>
+    </rule>
+    <rule ref="Universal.Files.SeparateFunctionsFromOO">
+        <exclude-pattern>/tests/stubs.php</exclude-pattern>
+    </rule>
+    <rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+        <exclude-pattern>/tests/stubs.php</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.WP.AlternativeFunctions.strip_tags_strip_tags">
+        <exclude-pattern>/tests/stubs.php</exclude-pattern>
+    </rule>
+
+    <!-- Test names say what each test checks; a doc comment would repeat them. -->
+    <rule ref="Squiz.Commenting.ClassComment.Missing">
+        <exclude-pattern>/tests/*</exclude-pattern>
+    </rule>
+    <rule ref="Squiz.Commenting.FunctionComment.Missing">
+        <exclude-pattern>/tests/*</exclude-pattern>
+    </rule>
+    <rule ref="Squiz.Commenting.VariableComment.MissingVar">
+        <exclude-pattern>/tests/*</exclude-pattern>
+    </rule>
+</ruleset>

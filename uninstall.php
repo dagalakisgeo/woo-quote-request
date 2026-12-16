@@ -7,7 +7,7 @@
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-    exit; // Exit if not called by WordPress during an uninstall.
+	exit; // Exit if not called by WordPress during an uninstall.
 }
 
 global $wpdb;

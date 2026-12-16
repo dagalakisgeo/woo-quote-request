@@ -23,71 +23,71 @@ namespace Dagalakisgeo\WooQuoteRequest;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly.
+	exit; // Exit if accessed directly.
 }
 
 add_action(
-    'before_woocommerce_init',
-    function () {
-        if ( class_exists( FeaturesUtil::class ) ) {
-            FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
-        }
-    }
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( FeaturesUtil::class ) ) {
+			FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
 );
 
 add_action(
-    'init',
-    function () {
-        load_plugin_textdomain( 'woo-quote-request', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-    }
+	'init',
+	function () {
+		load_plugin_textdomain( 'woo-quote-request', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
 );
 
 if ( ! file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
-    add_action(
-        'admin_notices',
-        function () {
-            if ( ! current_user_can( 'activate_plugins' ) ) {
-                return;
-            }
+	add_action(
+		'admin_notices',
+		function () {
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
 
-            echo '<div class="notice notice-error"><p>'
-                . esc_html__( 'Woo Quote Request needs its Composer files. Run composer install in the plugin folder.', 'woo-quote-request' )
-                . '</p></div>';
-        }
-    );
-    return;
+			echo '<div class="notice notice-error"><p>'
+				. esc_html__( 'Woo Quote Request needs its Composer files. Run composer install in the plugin folder.', 'woo-quote-request' )
+				. '</p></div>';
+		}
+	);
+	return;
 }
 
 require_once __DIR__ . '/vendor/autoload.php';
 
 register_activation_hook(
-    __FILE__,
-    function () {
-        $installer = new Installer();
-        $installer->install();
-    }
+	__FILE__,
+	function () {
+		$installer = new Installer();
+		$installer->install();
+	}
 );
 
 add_action(
-    'plugins_loaded',
-    function () {
-        if ( ! class_exists( 'WooCommerce' ) ) {
-            add_action(
-                'admin_notices',
-                function () {
-                    if ( ! current_user_can( 'activate_plugins' ) ) {
-                        return;
-                    }
+	'plugins_loaded',
+	function () {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action(
+				'admin_notices',
+				function () {
+					if ( ! current_user_can( 'activate_plugins' ) ) {
+						return;
+					}
 
-                    echo '<div class="notice notice-error"><p>'
-                        . esc_html__( 'Woo Quote Request needs WooCommerce. Activate WooCommerce, or deactivate this plugin.', 'woo-quote-request' )
-                        . '</p></div>';
-                }
-            );
-            return;
-        }
+					echo '<div class="notice notice-error"><p>'
+						. esc_html__( 'Woo Quote Request needs WooCommerce. Activate WooCommerce, or deactivate this plugin.', 'woo-quote-request' )
+						. '</p></div>';
+				}
+			);
+			return;
+		}
 
-        $plugin = new Plugin( __FILE__ );
-        $plugin->register();
-    }
+		$plugin = new Plugin( __FILE__ );
+		$plugin->register();
+	}
 );
